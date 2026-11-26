@@ -1,0 +1,6 @@
+{
+  "name": "TheClipMaker",
+  "description": "Download Reels in 4K, trim video clips with burned-in captions, extract MP3 audio, and download HD thumbnails — 100% free in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
