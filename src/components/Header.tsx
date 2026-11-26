@@ -10,23 +10,22 @@ interface HeaderProps {
   currentLang: LanguageCode;
   onSelectLang: (lang: LanguageCode) => void;
   onSelectFolder: (target: NavFolderTarget) => void;
-  onSelectPlatform: (id: ToolId) => void;
-  onOpenUpload: () => void;
+  onSelectPlatform: (id: ToolId, label: string) => void;
+  onShowInfoModal: (title: string, message: string) => void;
 }
 
 export function Header({
-  activeFolder,
   currentLang,
   onSelectLang,
   onSelectFolder,
   onSelectPlatform,
-  onOpenUpload,
+  onShowInfoModal,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-md shadow-xs">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3">
         <a
-          href="/"
+          href="#inspector"
           onClick={(e) => {
             e.preventDefault();
             onSelectFolder('home');
@@ -43,52 +42,62 @@ export function Header({
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6 text-sm font-semibold text-zinc-700">
           <button
             type="button"
-            onClick={() => onSelectPlatform('youtube')}
+            onClick={() => onSelectPlatform('youtube', 'YouTube')}
             className="hover:text-emerald-600 transition-colors cursor-pointer"
           >
             {t(currentLang, 'youtubeMenu')}
           </button>
           <button
             type="button"
-            onClick={() => onSelectPlatform('facebook')}
+            onClick={() => onSelectPlatform('facebook', 'Facebook')}
             className="hover:text-emerald-600 transition-colors cursor-pointer"
           >
             {t(currentLang, 'facebookMenu')}
           </button>
           <button
             type="button"
-            onClick={() => onSelectPlatform('instagram')}
+            onClick={() => onSelectPlatform('instagram', 'Instagram')}
             className="hover:text-emerald-600 transition-colors cursor-pointer"
           >
             {t(currentLang, 'instagramMenu')}
           </button>
           <button
             type="button"
-            onClick={() => onSelectPlatform('tiktok')}
+            onClick={() => onSelectPlatform('tiktok', 'TikTok')}
             className="hover:text-emerald-600 transition-colors cursor-pointer"
           >
             {t(currentLang, 'tiktokMenu')}
           </button>
           <button
             type="button"
-            onClick={() => alert('Guide: Paste any video or photo link in the box below to instantly download without watermark.')}
+            onClick={() =>
+              onShowInfoModal(
+                t(currentLang, 'howToMenu'),
+                'Copy any video or photo link and paste it into the Inspect box above to fetch details and download thumbnails.'
+              )
+            }
             className="hover:text-emerald-600 transition-colors cursor-pointer text-zinc-500"
           >
             {t(currentLang, 'howToMenu')}
           </button>
           <button
             type="button"
-            onClick={() => alert('TheClipMaker is 100% free web utility. No installation required.')}
+            onClick={() =>
+              onShowInfoModal(
+                t(currentLang, 'installMenu'),
+                'TheClipMaker works 100% directly in your browser. No extension or software installation is required.'
+              )
+            }
             className="hover:text-emerald-600 transition-colors cursor-pointer text-zinc-500"
           >
             {t(currentLang, 'installMenu')}
           </button>
         </nav>
 
-        {/* Right Controls: Language Selector + Open Studio */}
+        {/* Right Controls: Language Selector + Inspect Box CTA */}
         <div className="flex items-center gap-3">
           <div className="relative flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-semibold text-zinc-700">
-            <Globe className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <Globe className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
             <select
               value={currentLang}
               onChange={(e) => onSelectLang(e.target.value as LanguageCode)}
@@ -105,10 +114,10 @@ export function Header({
 
           <button
             type="button"
-            onClick={onOpenUpload}
+            onClick={() => onSelectPlatform('youtube', 'YouTube')}
             className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white whitespace-nowrap shadow-md shadow-emerald-600/20 hover:bg-emerald-500 transition-all cursor-pointer"
           >
-            {t(currentLang, 'openStudio')}
+            {t(currentLang, 'downloadBtn')}
           </button>
         </div>
       </div>

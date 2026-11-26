@@ -1,9 +1,10 @@
-import { Download, ShieldCheck, Sparkles } from 'lucide-react';
+import { Download, Sparkles } from 'lucide-react';
 import { t, type LanguageCode } from '../utils/i18n';
 
 interface AllResourcesAndExtensionProps {
   currentLang: LanguageCode;
   onSelectResource: (name: string) => void;
+  onInstallHelper: () => void;
 }
 
 const RESOURCE_ROWS = [
@@ -13,7 +14,11 @@ const RESOURCE_ROWS = [
   ['WEBM to MP4', 'YouTube Transcript', 'YouTube Subtitles'],
 ];
 
-export function AllResourcesAndExtension({ currentLang, onSelectResource }: AllResourcesAndExtensionProps) {
+export function AllResourcesAndExtension({
+  currentLang,
+  onSelectResource,
+  onInstallHelper,
+}: AllResourcesAndExtensionProps) {
   return (
     <div className="space-y-12 py-10 bg-zinc-50 border-t border-zinc-200">
       {/* 4. All Resources Section */}
@@ -29,10 +34,7 @@ export function AllResourcesAndExtension({ currentLang, onSelectResource }: AllR
                 <button
                   key={item}
                   type="button"
-                  onClick={() => {
-                    onSelectResource(item);
-                    document.getElementById('inspector')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
+                  onClick={() => onSelectResource(item)}
                   className="rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-xs font-bold text-zinc-700 shadow-xs hover:border-emerald-500 hover:text-emerald-600 transition-all cursor-pointer"
                 >
                   {item}
@@ -48,7 +50,7 @@ export function AllResourcesAndExtension({ currentLang, onSelectResource }: AllR
         <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-8 md:p-10 shadow-lg text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-bold text-emerald-700">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Browser Extension</span>
             </div>
             <h3 className="font-display text-2xl font-black text-zinc-900 leading-snug">
@@ -61,10 +63,10 @@ export function AllResourcesAndExtension({ currentLang, onSelectResource }: AllR
 
           <button
             type="button"
-            onClick={() => alert('TheClipMaker Helper extension ready for download. Compatible with Chrome, Firefox, and Edge.')}
+            onClick={onInstallHelper}
             className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-7 py-4 text-sm font-black text-white whitespace-nowrap shadow-xl shadow-emerald-600/30 hover:bg-emerald-500 transition-all cursor-pointer shrink-0"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4" aria-hidden="true" />
             <span>{t(currentLang, 'installBtn')}</span>
           </button>
         </div>

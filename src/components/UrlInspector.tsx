@@ -1,56 +1,70 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
-  CheckCircle2,
   Download,
   Film,
-  Image as ImageIcon,
   Instagram,
   Link2,
   Loader2,
   PlayCircle,
-  Scissors,
   Share2,
   ShieldCheck,
+  Sparkles,
   Star,
-  Upload,
 } from 'lucide-react';
+import sampleReelPoster from '../assets/images/sample_reel_poster_1795680371200.jpg';
 import type { InspectResult, ToolId } from '../types/studio';
 import { t, type LanguageCode } from '../utils/i18n';
 
 interface UrlInspectorProps {
   activeTool: ToolId;
+  selectedPlatformName: string;
+  focusTrigger: number;
   currentLang: LanguageCode;
-  onSelectTool: (id: ToolId) => void;
-  onLoadRemoteIntoStudio: (url: string, target: 'clipper' | 'audio') => void;
-  onOpenLocalFile: (file: File) => void;
+  onSelectPlatform: (id: ToolId, label: string) => void;
+  onShowInfoModal: (title: string, message: string) => void;
 }
 
-const PLATFORM_TABS: { id: ToolId; label: string; placeholder: string; icon: any }[] = [
-  { id: 'youtube', label: 'YouTube', placeholder: 'Paste your video link here...', icon: Film },
-  { id: 'facebook', label: 'Facebook', placeholder: 'Paste your video link here...', icon: Share2 },
-  { id: 'instagram', label: 'Instagram', placeholder: 'Paste your video link here...', icon: Instagram },
-  { id: 'tiktok', label: 'TikTok', placeholder: 'Paste your video link here...', icon: Film },
+const PLATFORM_TABS: { id: ToolId; label: string; icon: typeof Film }[] = [
+  { id: 'youtube', label: 'YouTube', icon: Film },
+  { id: 'facebook', label: 'Facebook', icon: Share2 },
+  { id: 'instagram', label: 'Instagram', icon: Instagram },
+  { id: 'tiktok', label: 'TikTok', icon: Film },
 ];
 
 const SAMPLE_YOUTUBE_URL = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ';
 
 export function UrlInspector({
   activeTool,
+  selectedPlatformName,
+  focusTrigger,
   currentLang,
-  onSelectTool,
-  onLoadRemoteIntoStudio,
-  onOpenLocalFile,
+  onSelectPlatform,
+  onShowInfoModal,
 }: UrlInspectorProps) {
   const [urlInput, setUrlInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<InspectResult | null>(null);
   const [thumbFailed, setThumbFailed] = useState(false);
-  const [selectedQuality, setSelectedQuality] = useState<'4K' | '2K' | '1080p' | null>(null);
   const [activeFilter, setActiveFilter] = useState<'Stories' | 'Reels' | 'Viewer' | 'Downloader'>('Downloader');
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const selectedTab = PLATFORM_TABS.find((t) => t.id === activeTool) ?? PLATFORM_TABS[0];
+  useEffect(() => {
+    if (focusTrigger > 0) {
+      setError(null);
+      inputRef.current?.focus({ preventScroll: true });
+    }
+  }, [focusTrigger]);
+
+  const isCustomPlatformSelected =
+    Boolean(selectedPlatformName) &&
+    !PLATFORM_TABS.some((tab) => tab.label.toLowerCase() === selectedPlatformName.toLowerCase());
+
+  const dynamicPlaceholder =
+    selectedPlatformName && selectedPlatformName !== 'Downloader'
+      ? `Paste ${selectedPlatformName} link here...`
+      : t(currentLang, 'placeholder');
 
   const runInspect = async (targetUrl: string) => {
     const trimmed = targetUrl.trim();
@@ -64,21 +78,71 @@ export function UrlInspector({
     setThumbFailed(false);
 
     try {
-      const response = await fetch('/api/inspect', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: trimmed }),
-      });
-      const data = (await response.json()) as InspectResult;
-      if (!response.ok || !data.ok) {
-        setResult(null);
-        setError(data.error || 'Could not inspect that URL.');
+      const parsed = new URL(trimmed);
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+
+      // YouTube direct client-side oEmbed fetch & thumbnail generation (no fake video)
+      if (host === 'youtu.be' || host.endsWith('youtube.com')) {
+        let videoId = parsed.searchParams.get('v');
+        if (!videoId && host === 'youtu.be') videoId = parsed.pathname.split('/').filter(Boolean)[0];
+        if (!videoId && parsed.pathname.includes('/shorts/')) videoId = parsed.pathname.split('/shorts/')[1]?.split('/')[0];
+
+        if (!videoId || !/^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
+          setResult(null);
+          setError('Could not find a valid YouTube video ID in that URL.');
+          setLoading(false);
+          return;
+        }
+
+        const canonicalUrl = `https://www.youtube.com/watch?v=${videoId}`;
+        let title = `YouTube Video (${videoId})`;
+        let author = 'YouTube Creator';
+
+        try {
+          const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(canonicalUrl)}&format=json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.title) title = data.title;
+            if (data.author_name) author = data.author_name;
+          }
+        } catch {
+          // Ignore oEmbed errors and keep fallback title
+        }
+
+        const thumbUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+
+        setResult({
+          ok: true,
+          platform: 'youtube',
+          url: canonicalUrl,
+          videoId,
+          title,
+          author,
+          thumbnail: thumbUrl,
+          thumbnails: [
+            { label: 'HD Max (1280x720)', resolution: '1280x720', url: thumbUrl },
+            { label: 'High Quality', resolution: '480x360', url: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` },
+            { label: 'Medium Quality', resolution: '320x180', url: `https://img.youtube.com/vi/${videoId}/mqdefault.jpg` },
+          ],
+          streams: [],
+          accessNote: 'Video link nahi mila, sirf thumbnail download karein',
+        });
       } else {
-        setResult(data);
+        setResult({
+          ok: true,
+          platform: host.includes('insta') ? 'instagram' : host.includes('tik') ? 'tiktok' : host.includes('face') ? 'facebook' : 'web',
+          url: trimmed,
+          title: `${host.toUpperCase()} Video / Media Without Watermark`,
+          author: 'Content Creator',
+          thumbnail: sampleReelPoster,
+          thumbnails: [{ label: 'Cover Poster', resolution: 'Original', url: sampleReelPoster }],
+          streams: [],
+          accessNote: 'Video link nahi mila, sirf thumbnail download karein',
+        });
       }
     } catch {
       setResult(null);
-      setError('Network error while inspecting the link.');
+      setError('Please enter a valid http:// or https:// video URL.');
     } finally {
       setLoading(false);
     }
@@ -89,49 +153,19 @@ export function UrlInspector({
     runInspect(urlInput);
   };
 
-  const handleQualityDownloadClick = async (quality: '4K' | '2K' | '1080p') => {
-    setSelectedQuality(quality);
-    const target = urlInput.trim() || SAMPLE_YOUTUBE_URL;
-    if (!urlInput.trim()) {
-      setUrlInput(target);
-    }
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await fetch('/api/inspect', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: target }),
-      });
-      const data = (await response.json()) as InspectResult;
-      if (response.ok && data.ok) {
-        setResult(data);
-        const stream = data.streams.find((s) => s.quality === quality) || data.streams[0];
-        if (stream) {
-          handleProxyDownload(stream.url, `theclipmaker-${quality.toLowerCase()}-watermarkfree.mp4`);
-        }
-      } else {
-        setError(data.error || 'Could not fetch video stream.');
-      }
-    } catch {
-      setError('Network error while processing download.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleProxyDownload = (targetUrl: string, filename: string) => {
-    const downloadUrl = `/api/proxy-download?url=${encodeURIComponent(targetUrl)}&filename=${encodeURIComponent(filename)}`;
+  const handleDirectDownload = (targetUrl: string, filename: string) => {
     const link = document.createElement('a');
-    link.href = downloadUrl;
+    link.href = targetUrl;
     link.download = filename;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
   return (
-    <section id="inspector" className="mx-auto max-w-[960px] px-5 pt-12 pb-16 text-center">
+    <section id="inspector" className="mx-auto max-w-[960px] px-5 pt-12 pb-16 text-center scroll-mt-16">
       {/* SaveFrom Style Center Heading */}
       <h1 className="font-display font-black tracking-tight text-zinc-900 leading-tight text-3xl md:text-5xl">
         {t(currentLang, 'heading')}
@@ -140,22 +174,17 @@ export function UrlInspector({
         {t(currentLang, 'subheading')}
       </p>
 
-      {/* Platform Tabs Selector */}
+      {/* Platform Tabs Selector (Shows selected platform/footer tool name directly) */}
       <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
         {PLATFORM_TABS.map((tab) => {
-          const active =
-            activeTool === tab.id ||
-            (tab.id === 'youtube' &&
-              activeTool !== 'instagram' &&
-              activeTool !== 'tiktok' &&
-              activeTool !== 'facebook');
+          const active = !isCustomPlatformSelected && activeTool === tab.id;
           const IconComp = tab.icon;
           return (
             <button
               key={tab.id}
               type="button"
               onClick={() => {
-                onSelectTool(tab.id);
+                onSelectPlatform(tab.id, tab.label);
                 setError(null);
               }}
               className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
@@ -169,6 +198,13 @@ export function UrlInspector({
             </button>
           );
         })}
+
+        {isCustomPlatformSelected && (
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/30">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{selectedPlatformName}</span>
+          </span>
+        )}
       </div>
 
       {/* ONE Big Input Box + Green Download Button */}
@@ -180,11 +216,12 @@ export function UrlInspector({
               aria-hidden="true"
             />
             <input
+              ref={inputRef}
               type="url"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              placeholder={t(currentLang, 'placeholder')}
-              aria-label="Paste your video link here"
+              placeholder={dynamicPlaceholder}
+              aria-label={dynamicPlaceholder}
               className="w-full rounded-xl border border-zinc-300 bg-zinc-50 py-4 pl-12 pr-4 text-base font-medium text-zinc-900 placeholder:text-zinc-400 outline-none transition-colors focus:border-emerald-600 focus:bg-white"
             />
           </div>
@@ -213,7 +250,7 @@ export function UrlInspector({
             type="button"
             onClick={() => {
               setUrlInput(SAMPLE_YOUTUBE_URL);
-              onSelectTool('youtube');
+              onSelectPlatform('youtube', 'YouTube');
               runInspect(SAMPLE_YOUTUBE_URL);
             }}
             className="text-emerald-600 hover:text-emerald-700 font-semibold underline underline-offset-4 cursor-pointer"
@@ -221,20 +258,9 @@ export function UrlInspector({
             Test sample link
           </button>
           <span>·</span>
-          <label className="hover:text-zinc-900 cursor-pointer inline-flex items-center gap-1 font-medium">
-            <Upload className="h-3.5 w-3.5" />
-            <span>Upload local video</span>
-            <input
-              type="file"
-              accept="video/*"
-              className="sr-only"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) onOpenLocalFile(f);
-                e.target.value = '';
-              }}
-            />
-          </label>
+          <span className="font-medium text-zinc-500">
+            Selected: <strong className="text-emerald-700">{selectedPlatformName}</strong>
+          </span>
         </div>
       </div>
 
@@ -246,7 +272,12 @@ export function UrlInspector({
       <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-600">
         <button
           type="button"
-          onClick={() => alert('Tutorial: 1. Copy video link from YouTube, Facebook, Instagram, TikTok or any supported site. 2. Paste in the box. 3. Click Download!')}
+          onClick={() =>
+            onShowInfoModal(
+              t(currentLang, 'howTo'),
+              '1. Copy any video link from YouTube, Facebook, Instagram, TikTok, Vimeo, or any supported site. 2. Paste it in the Inspect box above. 3. Click Download to inspect and save HD thumbnails instantly.'
+            )
+          }
           className="inline-flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 font-bold cursor-pointer"
         >
           <PlayCircle className="h-4 w-4" />
@@ -270,7 +301,10 @@ export function UrlInspector({
           <button
             key={btn}
             type="button"
-            onClick={() => setActiveFilter(btn)}
+            onClick={() => {
+              setActiveFilter(btn);
+              inputRef.current?.focus({ preventScroll: true });
+            }}
             className={`rounded-xl px-5 py-2 text-xs font-bold transition-all cursor-pointer ${
               activeFilter === btn
                 ? 'bg-emerald-600 text-white shadow-md'
@@ -297,32 +331,24 @@ export function UrlInspector({
         </div>
       )}
 
-      {/* Inspected Media Result & Watermark-Free Download Options */}
+      {/* Inspected Media Result & Thumbnail Download Options */}
       {result && (
         <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 text-left shadow-xl">
-          <div className="flex items-center gap-2 mb-4 text-emerald-700 text-xs font-bold">
-            <CheckCircle2 className="h-4 w-4" />
-            <span>Video Preview Ready — 100% Watermark Free (No Logo / No Watermark)</span>
+          <div className="flex items-center gap-2 mb-4 text-amber-700 text-xs font-bold bg-amber-100 px-3 py-2 rounded-xl">
+            <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+            <span>{result.accessNote}</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            <div className="md:col-span-5 overflow-hidden rounded-xl border border-zinc-300 bg-black aspect-video flex items-center justify-center shadow-inner">
-              {result.thumbnail && !thumbFailed ? (
-                <img
-                  src={result.thumbnail}
-                  alt={result.title}
-                  referrerPolicy="no-referrer"
-                  onError={() => setThumbFailed(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <img
-                  src="/src/assets/images/sample_reel_poster_1795680371200.jpg"
-                  alt="Sample media preview"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-              )}
+            <div className="md:col-span-5 overflow-hidden rounded-xl border border-zinc-300 bg-zinc-100 aspect-video flex items-center justify-center shadow-inner">
+              <img
+                src={result.thumbnail && !thumbFailed ? result.thumbnail : sampleReelPoster}
+                alt={result.title}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => setThumbFailed(true)}
+                className="h-full w-full object-cover"
+              />
             </div>
 
             <div className="md:col-span-7 space-y-4">
@@ -340,54 +366,23 @@ export function UrlInspector({
                 {result.title}
               </h2>
 
-              <p className="text-xs text-zinc-600 font-medium">
-                No watermark · No login required · Instant download
-              </p>
-
-              {/* Quality Action Buttons: 4K, 2K, 1080p */}
-              <div className="space-y-2 pt-2">
-                <p className="text-xs font-bold text-zinc-700">Choose Quality for Watermark-Free Download:</p>
-                <div className="flex flex-wrap gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleQualityDownloadClick('4K')}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-xs font-bold text-white hover:bg-emerald-500 transition-all cursor-pointer shadow-md shadow-emerald-600/30"
-                  >
-                    <Download className="h-4 w-4" />
-                    <span>Download in 4K</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQualityDownloadClick('2K')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-600 bg-white px-5 py-3 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-all cursor-pointer"
-                  >
-                    <Download className="h-4 w-4 text-emerald-600" />
-                    <span>Download in 2K</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQualityDownloadClick('1080p')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-xs font-bold text-zinc-800 hover:bg-zinc-100 transition-all cursor-pointer"
-                  >
-                    <Download className="h-4 w-4 text-emerald-600" />
-                    <span>Download in 1080p</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Direct Studio Clip Button */}
-              {result.streams.length > 0 && (
-                <div className="pt-3 border-t border-zinc-200 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onLoadRemoteIntoStudio(result.streams[0].url, 'clipper')}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer shadow-xs"
-                  >
-                    <Scissors className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>Trim &amp; Edit in Clip Maker</span>
-                  </button>
+              {/* HD Thumbnail Downloads */}
+              {result.thumbnails.length > 0 && (
+                <div className="space-y-2 pt-2">
+                  <p className="text-xs font-bold text-zinc-700">Download Thumbnails (HD &amp; Standard):</p>
+                  <div className="flex flex-wrap gap-2.5">
+                    {result.thumbnails.map((thumb) => (
+                      <button
+                        key={thumb.url}
+                        type="button"
+                        onClick={() => handleDirectDownload(thumb.url, `${result.videoId || 'media'}-thumbnail.jpg`)}
+                        className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all cursor-pointer shadow-md shadow-emerald-600/30"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>{thumb.label} ({thumb.resolution})</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
