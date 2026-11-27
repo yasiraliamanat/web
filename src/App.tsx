@@ -375,10 +375,10 @@ export default function App() {
             </div>
             <div className="text-left">
               <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-white block leading-none">
-                3-Min Shorts Cutter
+                TheClipMaker.com
               </span>
               <span className="text-[11px] text-zinc-400">
-                Browser Video Cutter · No Server
+                Free Online Video Downloader &amp; Shorts Cutter
               </span>
             </div>
           </div>
@@ -398,16 +398,15 @@ export default function App() {
 
         {/* Hero & Upload Section */}
         <section className="mx-auto max-w-[1100px] px-4 pt-3 pb-6">
-          <div className="text-center max-w-2xl mx-auto mb-7">
+          <div className="text-center max-w-3xl mx-auto mb-7">
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              3 Minute Video Se{' '}
-              <span className="bg-gradient-to-r from-[#25F4EE] to-[#FE2C55] bg-clip-text text-transparent">
-                TikTok Shorts
-              </span>{' '}
-              Banao
+              Free Online Video Downloader
+              <span className="block mt-1.5 text-base sm:text-xl font-bold bg-gradient-to-r from-[#25F4EE] to-[#FE2C55] bg-clip-text text-transparent">
+                TikTok Video Downloader Without Watermark
+              </span>
             </h1>
             <p className="mt-2.5 text-sm sm:text-base text-zinc-300">
-              Apni 3 minute ki MP4 video upload karein — tool khud-ba-khud usay 15s, 30s ya 45s ke viral shorts mein kaat dega.
+              Download TikTok, Instagram Story &amp; YouTube Videos Without Watermark - 100% Free
             </p>
           </div>
 
@@ -948,17 +947,29 @@ export default function App() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
             <div className="rounded-2xl border border-white/10 bg-[#121218] p-5">
-              <h3 className="text-base font-bold text-white">🔥 Trending Clips</h3>
-              <p className="mt-1.5 text-xs text-zinc-400">
-                Apni uploaded video se 15s, 30s ya 45s ke trending shorts banayein.
+              <h3 className="text-sm font-bold text-[#25F4EE]">TikTok Video Downloader Without Watermark</h3>
+              <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                Paste any link to download video without watermark in clean HD directly from TheClipMaker.com.
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-[#121218] p-5">
-              <h3 className="text-base font-bold text-white">✨ Features</h3>
-              <p className="mt-1.5 text-xs text-zinc-300 leading-relaxed">
-                ✔ Auto Captions · ✔ Viral Hooks · ✔ Fast Browser Download
+              <h3 className="text-sm font-bold text-[#FE2C55]">Instagram Story Downloader</h3>
+              <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                Fast Instagram story downloader &amp; Reels saver for saving public photos, stories, and covers.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#121218] p-5">
+              <h3 className="text-sm font-bold text-[#25F4EE]">YouTube Shorts Downloader Free</h3>
+              <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                Use our YouTube Shorts downloader free online to grab HD thumbnails and clip previews in seconds.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#121218] p-5">
+              <h3 className="text-sm font-bold text-[#FE2C55]">Free Online Video Downloader</h3>
+              <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                100% browser-based free online video downloader &amp; 3-minute MP4 to Shorts cutter with Auto Captions.
               </p>
             </div>
           </div>
@@ -969,7 +980,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-white/10 bg-[#050507] py-5 px-4 text-center text-xs text-zinc-500">
-        <p>© 2026 3 Minute Video to Shorts Cutter · Tamam processing aapke browser mein hoti hai</p>
+        <p>© 2026 TheClipMaker.com — Free Online Video Downloader &amp; TikTok Video Downloader Without Watermark</p>
       </footer>
 
       {/* TikTok Vertical Segment Player Modal */}
