@@ -9,6 +9,31 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'serve-ads-txt-plain',
+        configureServer(server) {
+          server.middlewares.use('/ads.txt', (_req, res) => {
+            const adsPath = path.resolve(__dirname, 'public/ads.txt');
+            const content = fs.existsSync(adsPath)
+              ? fs.readFileSync(adsPath, 'utf-8')
+              : 'google.com, pub-2859182728126467, DIRECT, f08c47fec0942fa0';
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end(content);
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use('/ads.txt', (_req, res) => {
+            const adsPath = path.resolve(__dirname, 'dist/ads.txt');
+            const content = fs.existsSync(adsPath)
+              ? fs.readFileSync(adsPath, 'utf-8')
+              : 'google.com, pub-2859182728126467, DIRECT, f08c47fec0942fa0';
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end(content);
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

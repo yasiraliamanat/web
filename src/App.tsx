@@ -91,7 +91,21 @@ function buildSegments(duration: number, clipSize: ClipLength): ShortSegment[] {
   return segments;
 }
 
+const ADS_TXT_LINE = 'google.com, pub-2859182728126467, DIRECT, f08c47fec0942fa0';
+
 export default function App() {
+  if (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/ads.txt') {
+    return (
+      <pre className="m-0 p-2 min-h-screen bg-white text-black font-mono text-sm whitespace-pre-wrap">
+        {ADS_TXT_LINE}
+      </pre>
+    );
+  }
+
+  return <MainApp />;
+}
+
+function MainApp() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [duration, setDuration] = useState<number>(0);
