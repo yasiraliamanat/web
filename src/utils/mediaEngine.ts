@@ -227,15 +227,192 @@ export function drawCaptionOnCanvas(
   });
 }
 
+export interface ExportTextOverlay {
+  text: string;
+  xPct: number;
+  yPct: number;
+  fontSize: number;
+  color: string;
+  fontFamily: string;
+  isRtl?: boolean;
+}
+
+export interface ExportBusinessOverlay {
+  show: boolean;
+  factoryName: string;
+  phone: string;
+}
+
+export interface ExportScoreOverlay {
+  show: boolean;
+  sport: 'Cricket' | 'Football';
+  text: string;
+  isRtl?: boolean;
+}
+
+function drawCustomOverlays(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  options: {
+    textOverlay?: ExportTextOverlay;
+    businessOverlay?: ExportBusinessOverlay;
+    scoreOverlay?: ExportScoreOverlay;
+  }
+): void {
+  const scaleFactor = width / 720;
+
+  // 1. Scoreboard bar (Form 5) at top
+  const score = options.scoreOverlay;
+  if (score && score.show && score.text.trim()) {
+    const padX = 22 * scaleFactor;
+    const barH = 66 * scaleFactor;
+    const barY = 38 * scaleFactor;
+    const barW = width - padX * 2;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.84)';
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+    ctx.lineWidth = 2 * scaleFactor;
+    ctx.beginPath();
+    ctx.roundRect(padX, barY, barW, barH, 14 * scaleFactor);
+    ctx.fill();
+    ctx.stroke();
+
+    const badgeW = 128 * scaleFactor;
+    ctx.fillStyle = '#10B981';
+    ctx.beginPath();
+    ctx.roundRect(padX + 10 * scaleFactor, barY + 11 * scaleFactor, badgeW, barH - 22 * scaleFactor, 9 * scaleFactor);
+    ctx.fill();
+
+    ctx.fillStyle = '#000000';
+    ctx.font = `800 ${Math.round(21 * scaleFactor)}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(score.sport.toUpperCase(), padX + 10 * scaleFactor + badgeW / 2, barY + barH / 2);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 ${Math.round(24 * scaleFactor)}px "Plus Jakarta Sans", "Noto Naskh Arabic", system-ui, sans-serif`;
+    ctx.textAlign = 'left';
+    if ('direction' in ctx) {
+      ctx.direction = score.isRtl ? 'rtl' : 'ltr';
+    }
+    const textStartX = score.isRtl ? width - padX - 18 * scaleFactor : padX + badgeW + 24 * scaleFactor;
+    if (score.isRtl) ctx.textAlign = 'right';
+    ctx.fillText(score.text.trim().slice(0, 48), textStartX, barY + barH / 2);
+    ctx.restore();
+  }
+
+  // 2. Draggable Text Overlay (Form 3)
+  const txt = options.textOverlay;
+  if (txt && txt.text.trim()) {
+    ctx.save();
+    const fontPx = Math.round(txt.fontSize * 1.95 * scaleFactor);
+    ctx.font = `800 ${fontPx}px ${txt.fontFamily}, "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if ('direction' in ctx) {
+      ctx.direction = txt.isRtl ? 'rtl' : 'ltr';
+    }
+
+    const anchorX = (Math.min(92, Math.max(8, txt.xPct)) / 100) * width;
+    const anchorY = (Math.min(92, Math.max(8, txt.yPct)) / 100) * height;
+    const maxLineW = width * 0.84;
+    const lines = txt.text.trim().split(/\n/).flatMap((para) => {
+      const words = para.split(/\s+/);
+      const wrapped: string[] = [];
+      let line = '';
+      for (const w of words) {
+        const candidate = line ? `${line} ${w}` : w;
+        if (ctx.measureText(candidate).width > maxLineW && line) {
+          wrapped.push(line);
+          line = w;
+        } else {
+          line = candidate;
+        }
+      }
+      if (line) wrapped.push(line);
+      return wrapped;
+    });
+
+    const lineHeight = fontPx * 1.25;
+    const startY = anchorY - ((lines.length - 1) * lineHeight) / 2;
+
+    lines.forEach((line, idx) => {
+      const y = startY + idx * lineHeight;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
+      ctx.shadowBlur = 12 * scaleFactor;
+      ctx.shadowOffsetY = 3 * scaleFactor;
+      ctx.lineWidth = Math.max(2, Math.round(fontPx * 0.08));
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+      ctx.strokeText(line, anchorX, y);
+      ctx.fillStyle = txt.color;
+      ctx.fillText(line, anchorX, y);
+    });
+    ctx.restore();
+  }
+
+  // 3. Factory / Business Watermark Bar (Form 4) at bottom
+  const biz = options.businessOverlay;
+  if (biz && biz.show && (biz.factoryName.trim() || biz.phone.trim())) {
+    ctx.save();
+    const padX = 24 * scaleFactor;
+    const cardH = 104 * scaleFactor;
+    const cardY = height - cardH - 36 * scaleFactor;
+    const cardW = width - padX * 2;
+
+    ctx.fillStyle = 'rgba(5, 5, 8, 0.88)';
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+    ctx.lineWidth = 2 * scaleFactor;
+    ctx.beginPath();
+    ctx.roundRect(padX, cardY, cardW, cardH, 16 * scaleFactor);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (biz.factoryName.trim()) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 ${Math.round(28 * scaleFactor)}px "Plus Jakarta Sans", "Noto Naskh Arabic", system-ui, sans-serif`;
+      const nameY = biz.phone.trim() ? cardY + cardH * 0.36 : cardY + cardH * 0.5;
+      ctx.fillText(biz.factoryName.trim().slice(0, 42), width / 2, nameY);
+    }
+
+    if (biz.phone.trim()) {
+      ctx.fillStyle = '#34D399';
+      ctx.font = `700 ${Math.round(24 * scaleFactor)}px "JetBrains Mono", monospace`;
+      const phoneY = biz.factoryName.trim() ? cardY + cardH * 0.72 : cardY + cardH * 0.5;
+      ctx.fillText(`WhatsApp: ${biz.phone.trim().slice(0, 28)}`, width / 2, phoneY);
+    }
+    ctx.restore();
+  }
+}
+
 export async function exportTrimmedClip(params: {
   sourceUrl: string;
   startTime: number;
   endTime: number;
   aspect: AspectPreset;
+  fitMode?: 'contain' | 'cover';
   caption: CaptionSettings;
+  textOverlay?: ExportTextOverlay;
+  businessOverlay?: ExportBusinessOverlay;
+  scoreOverlay?: ExportScoreOverlay;
   onProgress: (pct: number) => void;
 }): Promise<{ blob: Blob; extension: string }> {
-  const { sourceUrl, startTime, endTime, aspect, caption, onProgress } = params;
+  const {
+    sourceUrl,
+    startTime,
+    endTime,
+    aspect,
+    fitMode = 'contain',
+    caption,
+    textOverlay,
+    businessOverlay,
+    scoreOverlay,
+    onProgress,
+  } = params;
   const duration = Math.max(0.5, endTime - startTime);
 
   const video = document.createElement('video');
@@ -295,8 +472,14 @@ export async function exportTrimmedClip(params: {
     if (ev.data.size > 0) chunks.push(ev.data);
   };
 
+  const stoppedPromise = new Promise<Blob>((resolve) => {
+    recorder.onstop = () => {
+      resolve(new Blob(chunks, { type: selectedMime }));
+    };
+  });
+
   const drawVideoFrame = () => {
-    ctx.fillStyle = '#090510';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, width, height);
 
     const srcRatio = (video.videoWidth || 16) / (video.videoHeight || 9);
@@ -310,18 +493,35 @@ export async function exportTrimmedClip(params: {
     if (aspect === 'original') {
       drawW = width;
       drawH = height;
-    } else if (srcRatio > dstRatio) {
-      drawH = height;
-      drawW = height * srcRatio;
-      drawX = (width - drawW) / 2;
+    } else if (fitMode === 'contain') {
+      if (srcRatio > dstRatio) {
+        drawW = width;
+        drawH = width / srcRatio;
+        drawY = (height - drawH) / 2;
+      } else {
+        drawH = height;
+        drawW = height * srcRatio;
+        drawX = (width - drawW) / 2;
+      }
     } else {
-      drawW = width;
-      drawH = width / srcRatio;
-      drawY = (height - drawH) / 2;
+      if (srcRatio > dstRatio) {
+        drawH = height;
+        drawW = height * srcRatio;
+        drawX = (width - drawW) / 2;
+      } else {
+        drawW = width;
+        drawH = width / srcRatio;
+        drawY = (height - drawH) / 2;
+      }
     }
 
     ctx.drawImage(video, drawX, drawY, drawW, drawH);
     drawCaptionOnCanvas(ctx, width, height, caption);
+    drawCustomOverlays(ctx, width, height, {
+      textOverlay,
+      businessOverlay,
+      scoreOverlay,
+    });
   };
 
   recorder.start(100);
@@ -335,7 +535,7 @@ export async function exportTrimmedClip(params: {
 
       if (video.currentTime >= endTime || video.ended) {
         video.pause();
-        recorder.stop();
+        if (recorder.state !== 'inactive') recorder.stop();
         resolve();
         return;
       }
@@ -344,15 +544,7 @@ export async function exportTrimmedClip(params: {
     requestAnimationFrame(tick);
   });
 
-  const blob = await new Promise<Blob>((resolve) => {
-    if (recorder.state === 'inactive') {
-      resolve(new Blob(chunks, { type: selectedMime }));
-      return;
-    }
-    recorder.onstop = () => {
-      resolve(new Blob(chunks, { type: selectedMime }));
-    };
-  });
+  const blob = await stoppedPromise;
 
   if (audioCtx) {
     await audioCtx.close().catch(() => undefined);
