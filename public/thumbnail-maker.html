@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Thumbnail Maker Online Free — TheClipMaker.com</title>
+  <meta name="description" content="Design high-contrast 1280x720 YouTube thumbnails and 1080x1920 Shorts covers free online with custom text, badges, and backgrounds." />
+  <link rel="canonical" href="https://theclipmaker.com/thumbnail-maker.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TheClipMaker" />
+  <meta property="og:title" content="YouTube Thumbnail Maker Online Free — TheClipMaker.com" />
+  <meta property="og:description" content="Design high-click-through 1280x720 YouTube thumbnails and Shorts covers free in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2859182728126467" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">&#9654;</span>
+          <span>TheClipMaker<span style="color:#ff0000;">.com</span></span>
+        </a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+        <nav id="nav-menu" class="nav-menu" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Shorts Cutter</a>
+          <a href="/mp4-to-mp3.html" class="nav-link">MP4 to MP3</a>
+          <a href="/thumbnail-maker.html" class="nav-link active">Thumbnail Maker</a>
+          <a href="/caption-generator.html" class="nav-link">Caption Generator</a>
+          <a href="/blog.html" class="nav-link">Blog</a>
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/contact.html" class="header-cta">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="hero-block">
+      <p class="hero-kicker">Visual Design Studio</p>
+      <h1>Free YouTube &amp; Shorts Thumbnail Maker</h1>
+      <p class="hero-sub">Create crisp 1280x720 video thumbnails or 1080x1920 vertical Shorts covers in seconds using your own photo, bold titles, and dark scrim overlays.</p>
+    </section>
+
+    <section class="tool-stage" aria-label="Thumbnail Maker Tool">
+      <div class="tool-header">
+        <div>
+          <h2 style="margin:0 0 4px;">Custom Thumbnail Canvas</h2>
+          <p class="muted" style="margin:0;font-size:13px;">Upload a background photo or start with a solid YouTube-style dark canvas and export PNG.</p>
+        </div>
+        <label class="btn btn-red">
+          <span>Upload Background Photo</span>
+          <input id="thumb-img-input" type="file" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel-dark">
+          <span class="field-label">Canvas Size</span>
+          <div class="seg-grid" style="grid-template-columns:1fr 1fr;">
+            <button type="button" class="seg-btn active" data-ratio="16:9">1280 x 720 (YouTube)</button>
+            <button type="button" class="seg-btn" data-ratio="9:16">1080 x 1920 (Shorts)</button>
+          </div>
+
+          <label class="field-label" for="thumb-badge">Top Badge Text</label>
+          <input id="thumb-badge" class="input-dark" type="text" value="NEW GUIDE" placeholder="e.g. STEP BY STEP" />
+
+          <label class="field-label" for="thumb-headline">Main Headline</label>
+          <input id="thumb-headline" class="input-dark" type="text" value="HOW TO GROW SHORTS FAST" placeholder="Enter bold thumbnail title" />
+
+          <label class="field-label" for="thumb-sub">Sub-headline</label>
+          <input id="thumb-sub" class="input-dark" type="text" value="Simple workflow for YouTubers in 2026" placeholder="Short supporting line" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label class="field-label" for="thumb-accent">Accent Color</label>
+              <input id="thumb-accent" type="color" value="#ff0000" style="width:100%;height:44px;border-radius:10px;border:1px solid #3f3f46;background:#09090b;cursor:pointer;" />
+            </div>
+            <div>
+              <label class="field-label" for="thumb-text-color">Text Color</label>
+              <input id="thumb-text-color" type="color" value="#ffffff" style="width:100%;height:44px;border-radius:10px;border:1px solid #3f3f46;background:#09090b;cursor:pointer;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-dark" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <span class="field-label">Live Preview</span>
+            <canvas id="thumb-canvas" width="1280" height="720" style="width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:12px;border:1px solid #3f3f46;background:#000;"></canvas>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button id="thumb-dl-png" type="button" class="btn btn-red">Download PNG</button>
+            <button id="thumb-dl-jpg" type="button" class="btn btn-dark">Download JPG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-wrap">
+      <h2>What Is the Thumbnail Maker Tool?</h2>
+      <p>TheClipMaker Thumbnail Maker is an instant graphic studio built for YouTubers, Shorts creators, educators, and social media marketers who need clean, readable video covers without opening heavy design software. On YouTube and Instagram, viewers decide whether to click or scroll past in less than half a second. A cluttered thumbnail with tiny text loses clicks, whereas a crisp 1280x720 image with three to five strong words and clear visual contrast consistently boosts click-through rate.</p>
+      <p>Our canvas editor renders everything directly inside your browser at true HD resolution—either 1280x720 pixels for standard widescreen YouTube videos or 1080x1920 pixels for vertical Shorts and Reels covers. You can upload your own background photograph or video screenshot, add a bold red accent badge, adjust headline copy, and download a compressed JPG or lossless PNG file ready to attach inside YouTube Studio.</p>
+
+      <h2>How to Use the Thumbnail Maker Step-by-Step</h2>
+      <ol>
+        <li><strong>Choose Your Aspect Ratio:</strong> Select 1280 x 720 for regular YouTube videos or 1080 x 1920 for vertical Shorts and Instagram Reels covers.</li>
+        <li><strong>Upload a Background Image:</strong> Click Upload Background Photo to pick a high-resolution frame or portrait from your device, or use the sleek built-in dark backdrop.</li>
+        <li><strong>Write a Punchy Headline:</strong> Keep your main headline short—three to six high-impact words read cleanly even on small smartphone screens.</li>
+        <li><strong>Customize Badge and Colors:</strong> Pick an attention-grabbing badge like "NEW GUIDE" or "2026 TIPS" and match the accent bar to your channel branding.</li>
+        <li><strong>Export Your Thumbnail:</strong> Click Download PNG for sharp graphics or Download JPG for fast uploading under YouTube's 2 MB limit.</li>
+      </ol>
+
+      <h2>Who Can Use This Tool?</h2>
+      <p>New and established YouTube creators use this maker to maintain a recognizable visual style across every video without paying for expensive design subscriptions. Gaming channels pair gameplay screenshots with bold reaction titles, while educational and tech reviewers highlight key takeaways in clean, high-contrast typography. Social media agencies and small businesses also rely on it to produce vertical cover art for Instagram Reels and product explainers.</p>
+
+      <hr class="section-divider" />
+
+      <h2>More Free Creator Tools</h2>
+      <div class="grid-3">
+        <div class="content-card">
+          <h3>Video to Shorts Cutter</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Split your long MP4 video into 15s, 30s, 45s, or 60s vertical Shorts.</p>
+          <a href="/index.html" class="link-arrow">Open Shorts Cutter &rarr;</a>
+        </div>
+        <div class="content-card">
+          <h3>MP4 to MP3 Converter</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Extract crisp 128k–320k MP3 audio tracks directly from your videos.</p>
+          <a href="/mp4-to-mp3.html" class="link-arrow">Open MP4 to MP3 &rarr;</a>
+        </div>
+        <div class="content-card">
+          <h3>Caption Generator</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Write engaging video descriptions, titles, and hashtags in seconds.</p>
+          <a href="/caption-generator.html" class="link-arrow">Open Caption Generator &rarr;</a>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>1. What is the recommended YouTube thumbnail resolution?</h3>
+          <p>YouTube recommends 1280 x 720 pixels (16:9 aspect ratio) with a minimum width of 640 pixels and a file size under 2 MB.</p>
+        </div>
+        <div class="faq-item">
+          <h3>2. Should I download PNG or JPG for YouTube Studio?</h3>
+          <p>Both formats work great. PNG provides sharpest text edges, while JPG creates a smaller file size that easily stays under 2 MB.</p>
+        </div>
+        <div class="faq-item">
+          <h3>3. Can I make vertical covers for Shorts and Reels here?</h3>
+          <p>Yes. Toggle the Canvas Size button to 1080 x 1920 (Shorts) to export full vertical cover graphics.</p>
+        </div>
+        <div class="faq-item">
+          <h3>4. Does TheClipMaker add a watermark to downloaded thumbnails?</h3>
+          <p>No. All exported PNG and JPG thumbnails are 100% watermark-free.</p>
+        </div>
+        <div class="faq-item">
+          <h3>5. Are my uploaded photos stored anywhere online?</h3>
+          <p>No. Your images stay inside your own browser canvas and are never sent to external servers.</p>
+        </div>
+        <div class="faq-item">
+          <h3>6. How many words work best on a YouTube thumbnail?</h3>
+          <p>Aim for 3 to 5 clear words so viewers browsing on mobile phones can read the headline instantly without squinting.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">TheClipMaker.com</p>
+          <p style="font-size:13px;color:#a1a1aa;max-width:34ch;">Fast, privacy-first browser tools helping YouTubers and short-form creators turn long videos into Shorts, audio, thumbnails, and captions.</p>
+        </div>
+        <div>
+          <p class="footer-title">Creator Tools</p>
+          <ul class="footer-links">
+            <li><a href="/index.html">Video to Shorts Cutter</a></li>
+            <li><a href="/mp4-to-mp3.html">MP4 to MP3 Converter</a></li>
+            <li><a href="/thumbnail-maker.html">Thumbnail Maker</a></li>
+            <li><a href="/caption-generator.html">Caption Generator</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Creator Guides</p>
+          <ul class="footer-links">
+            <li><a href="/blog.html">All Blog Articles</a></li>
+            <li><a href="/blog/how-to-make-youtube-shorts-easily.html">Make YouTube Shorts Easily</a></li>
+            <li><a href="/blog/how-to-increase-views-on-shorts.html">Increase Views on Shorts</a></li>
+            <li><a href="/blog/what-is-the-best-length-for-shorts.html">Best Length for Shorts</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Company &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/disclaimer.html">Disclaimer</a></li>
+            <li><a href="/sitemap.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 TheClipMaker.com. All rights reserved.</span>
+        <span>Support: contact@theclipmaker.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.js"></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById('thumb-canvas');
+      var ctx = canvas.getContext('2d');
+      var imgInput = document.getElementById('thumb-img-input');
+      var badgeEl = document.getElementById('thumb-badge');
+      var headlineEl = document.getElementById('thumb-headline');
+      var subEl = document.getElementById('thumb-sub');
+      var accentEl = document.getElementById('thumb-accent');
+      var textColorEl = document.getElementById('thumb-text-color');
+      var loadedImg = null;
+
+      function render() {
+        var w = canvas.width;
+        var h = canvas.height;
+        var isVertical = h > w;
+
+        var grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#141417');
+        grad.addColorStop(1, '#050507');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        if (loadedImg) {
+          var sr = loadedImg.width / loadedImg.height;
+          var dr = w / h;
+          var dw = w, dh = h, dx = 0, dy = 0;
+          if (sr > dr) { dh = h; dw = h * sr; dx = (w - dw) / 2; }
+          else { dw = w; dh = w / sr; dy = (h - dh) / 2; }
+          ctx.drawImage(loadedImg, dx, dy, dw, dh);
+        }
+
+        var scrim = ctx.createLinearGradient(0, 0, 0, h);
+        scrim.addColorStop(0, 'rgba(0,0,0,0.25)');
+        scrim.addColorStop(0.55, 'rgba(0,0,0,0.45)');
+        scrim.addColorStop(1, 'rgba(0,0,0,0.88)');
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, 0, w, h);
+
+        var pad = isVertical ? 70 : 72;
+        var badge = badgeEl.value.trim();
+        if (badge) {
+          ctx.font = '800 ' + (isVertical ? 38 : 30) + 'px "Plus Jakarta Sans", sans-serif';
+          var bw = ctx.measureText(badge).width + 44;
+          var bh = isVertical ? 66 : 54;
+          var by = isVertical ? 140 : 78;
+          ctx.fillStyle = accentEl.value;
+          ctx.beginPath();
+          ctx.roundRect(pad, by, bw, bh, 12);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(badge, pad + 22, by + bh / 2);
+        }
+
+        var headline = headlineEl.value.trim() || 'YOUR TITLE HERE';
+        var fontSize = isVertical ? 96 : 86;
+        ctx.font = '800 ' + fontSize + 'px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = textColorEl.value;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        var maxW = w - pad * 2;
+        var words = headline.split(/\s+/);
+        var lines = [];
+        var cur = '';
+        words.forEach(function (word) {
+          var test = cur ? cur + ' ' + word : word;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = word;
+          } else {
+            cur = test;
+          }
+        });
+        if (cur) lines.push(cur);
+
+        var lineH = fontSize * 1.12;
+        var startY = h - pad - lines.length * lineH - 80;
+        lines.forEach(function (ln, idx) {
+          ctx.shadowColor = 'rgba(0,0,0,0.8)';
+          ctx.shadowBlur = 16;
+          ctx.fillText(ln, pad, startY + idx * lineH);
+          ctx.shadowBlur = 0;
+        });
+
+        var sub = subEl.value.trim();
+        if (sub) {
+          ctx.font = '600 ' + (isVertical ? 40 : 32) + 'px "DM Sans", sans-serif';
+          ctx.fillStyle = '#e4e4e7';
+          ctx.fillText(sub, pad, h - pad - 44);
+        }
+
+        ctx.fillStyle = accentEl.value;
+        ctx.fillRect(0, h - 14, w, 14);
+      }
+
+      document.querySelectorAll('[data-ratio]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-ratio]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (btn.getAttribute('data-ratio') === '9:16') {
+            canvas.width = 1080;
+            canvas.height = 1920;
+          } else {
+            canvas.width = 1280;
+            canvas.height = 720;
+          }
+          render();
+        });
+      });
+
+      imgInput.addEventListener('change', function (e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var im = new Image();
+          im.onload = function () { loadedImg = im; render(); };
+          im.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      [badgeEl, headlineEl, subEl, accentEl, textColorEl].forEach(function (el) {
+        el.addEventListener('input', render);
+      });
+
+      function saveCanvas(mime, ext) {
+        var a = document.createElement('a');
+        a.href = canvas.toDataURL(mime, 0.92);
+        a.download = 'theclipmaker-thumbnail.' + ext;
+        a.click();
+      }
+
+      document.getElementById('thumb-dl-png').addEventListener('click', function () { saveCanvas('image/png', 'png'); });
+      document.getElementById('thumb-dl-jpg').addEventListener('click', function () { saveCanvas('image/jpeg', 'jpg'); });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

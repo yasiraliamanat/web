@@ -1,45 +1,236 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.ico" />
-    <title>TheClipMaker - Video to Shorts &amp; MP3 Converter</title>
-    <meta name="description" content="Upload 10-minute MP4 videos to cut 15s, 30s, 45s, and 60s Shorts or convert Video to MP3 audio free online at TheClipMaker.com." />
-    <meta name="keywords" content="theclipmaker, video to shorts cutter, mp4 to shorts, video to mp3 converter, 15 sec shorts maker, pakistan video editor" />
-    <link rel="canonical" href="https://theclipmaker.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="TheClipMaker" />
-    <meta property="og:url" content="https://theclipmaker.com/" />
-    <meta property="og:title" content="TheClipMaker - Video to Shorts &amp; MP3 Converter" />
-    <meta property="og:description" content="Upload 10-minute MP4 videos to cut 15s, 30s, 45s, and 60s Shorts or convert Video to MP3 audio free online at TheClipMaker.com." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TheClipMaker - Video to Shorts &amp; MP3 Converter" />
-    <meta name="twitter:description" content="Upload 10-minute MP4 videos to cut 15s, 30s, 45s, and 60s Shorts or convert Video to MP3 audio free online at TheClipMaker.com." />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "TheClipMaker - Video to Shorts & MP3 Converter",
-        "url": "https://theclipmaker.com",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "All",
-        "description": "Upload 10-minute MP4 videos to cut Shorts (15s, 30s, 45s, 60s) and convert Video to MP3 directly in your browser.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheClipMaker — Free Video to Shorts Cutter (15s, 30s, 45s, 60s)</title>
+  <meta name="description" content="Convert long MP4 videos into 15, 30, 45, and 60 second vertical 9:16 YouTube Shorts and Reels free online in your browser with TheClipMaker.com." />
+  <link rel="canonical" href="https://theclipmaker.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TheClipMaker" />
+  <meta property="og:title" content="TheClipMaker — Free Video to Shorts Cutter (15s, 30s, 45s, 60s)" />
+  <meta property="og:description" content="Convert long MP4 videos into 15, 30, 45, and 60 second vertical 9:16 YouTube Shorts and Reels free online in your browser." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2859182728126467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TheClipMaker Video to Shorts Cutter",
+      "url": "https://theclipmaker.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "description": "Free browser-based tool to split long MP4 videos into 15, 30, 45, and 60 second 9:16 vertical Shorts and Reels.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Gurmukhi:wght@500;700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2859182728126467" crossorigin="anonymous"></script>
-  </head>
-  <body class="bg-black text-white antialiased selection:bg-emerald-500/30 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">&#9654;</span>
+          <span>TheClipMaker<span style="color:#ff0000;">.com</span></span>
+        </a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+        <nav id="nav-menu" class="nav-menu" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link active">Shorts Cutter</a>
+          <a href="/mp4-to-mp3.html" class="nav-link">MP4 to MP3</a>
+          <a href="/thumbnail-maker.html" class="nav-link">Thumbnail Maker</a>
+          <a href="/caption-generator.html" class="nav-link">Caption Generator</a>
+          <a href="/blog.html" class="nav-link">Blog</a>
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/contact.html" class="header-cta">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
 
+  <main class="container page-main">
+    <section class="hero-block">
+      <p class="hero-kicker">Free Creator Studio</p>
+      <h1>Video to Shorts Cutter (15 / 30 / 45 / 60 Sec)</h1>
+      <p class="hero-sub">Upload your own long MP4 video and split it into ready-to-post 9:16 vertical YouTube Shorts, Instagram Reels, or TikTok clips right inside your browser with zero server uploads.</p>
+    </section>
+
+    <section class="tool-stage" aria-label="Video to Shorts Cutter Tool">
+      <div class="tool-header">
+        <div>
+          <h2 style="margin:0 0 4px;">Cut Long MP4 Into Vertical Shorts</h2>
+          <p class="muted" style="margin:0;font-size:13px;">Files stay completely private on your device. Choose 15s, 30s, 45s, or 60s parts.</p>
+        </div>
+        <label class="btn btn-red">
+          <span>Upload MP4</span>
+          <input id="shorts-file-input" type="file" accept="video/mp4,video/*" style="display:none;" />
+        </label>
+      </div>
+
+      <label id="shorts-empty" class="dropzone">
+        <strong style="font-size:16px;margin-bottom:6px;">Tap to Upload MP4 Video</strong>
+        <span class="muted" style="font-size:13px;">Select any MP4 video from your phone or computer to generate 15s, 30s, 45s, or 60s Shorts.</span>
+        <input id="shorts-drop-input" type="file" accept="video/mp4,video/*" style="display:none;" />
+      </label>
+
+      <div id="shorts-workspace" class="hidden">
+        <div class="grid-2">
+          <div class="panel-dark">
+            <div class="preview-9-16">
+              <video id="shorts-preview" controls playsinline></video>
+            </div>
+            <p id="shorts-duration-label" class="muted tabular-nums" style="text-align:center;font-size:12px;margin:10px 0 0;">Total: 0:00</p>
+          </div>
+
+          <div class="panel-dark">
+            <span class="field-label">Select Clip Length</span>
+            <div class="seg-grid">
+              <button type="button" class="seg-btn" data-clip-size="15">15 sec</button>
+              <button type="button" class="seg-btn active" data-clip-size="30">30 sec</button>
+              <button type="button" class="seg-btn" data-clip-size="45">45 sec</button>
+              <button type="button" class="seg-btn" data-clip-size="60">60 sec</button>
+            </div>
+
+            <label class="field-label" for="shorts-start">Start Time: <span id="shorts-start-label" class="tabular-nums" style="color:#ff4d4d;">0:00</span></label>
+            <input id="shorts-start" type="range" min="0" max="600" value="0" step="1" style="width:100%;accent-color:#ff0000;margin-bottom:14px;" />
+
+            <label class="field-label" for="shorts-end">End Time: <span id="shorts-end-label" class="tabular-nums" style="color:#ff4d4d;">0:30</span></label>
+            <input id="shorts-end" type="range" min="1" max="600" value="30" step="1" style="width:100%;accent-color:#ff0000;margin-bottom:18px;" />
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <button id="shorts-preview-btn" type="button" class="btn btn-dark">Preview Selection</button>
+              <button id="shorts-download-btn" type="button" class="btn btn-red">Download Short</button>
+            </div>
+            <p id="shorts-status" class="muted" style="font-size:13px;margin:12px 0 0;"></p>
+          </div>
+        </div>
+
+        <div id="shorts-grid" class="shorts-list"></div>
+      </div>
+    </section>
+
+    <article class="article-wrap">
+      <h2>What Is the Video to Shorts Cutter Tool?</h2>
+      <p>TheClipMaker Video to Shorts Cutter is a free, browser-based online editing utility built for YouTubers, educators, podcasters, and social media managers who want to repurpose existing long-form recordings into crisp vertical clips. Traditional desktop editing suites require heavy downloads, expensive monthly subscriptions, and hours of manual timeline slicing before you can publish even one short clip. Our cutter simplifies that entire workflow by dividing any local MP4 file into uniform 15-second, 30-second, 45-second, or 60-second segments formatted cleanly in a vertical 9:16 frame.</p>
+      <p>Because all media decoding, canvas framing, and audio capture run locally inside your browser using modern HTML5 video and Web Audio APIs, your raw footage never leaves your phone or computer. That eliminates slow cloud upload queues, saves mobile data, and protects unreleased video projects until you are ready to publish them on YouTube Shorts, Instagram Reels, or TikTok.</p>
+
+      <h2>How to Use the Video to Shorts Cutter Step-by-Step</h2>
+      <ol>
+        <li><strong>Click Upload MP4:</strong> Press the red Upload MP4 button at the top of the studio and choose an MP4 video stored on your laptop, Android phone, or iPhone.</li>
+        <li><strong>Choose Your Clip Duration:</strong> Pick 15 sec, 30 sec, 45 sec, or 60 sec depending on the pacing of your channel and the platform where you plan to upload.</li>
+        <li><strong>Fine-Tune Start and End Times:</strong> Use the automatic clip grid below the player or drag the Start Time and End Time sliders to isolate the exact highlight you want to share.</li>
+        <li><strong>Preview Your Vertical Framing:</strong> Press Play on any part or click Preview Selection to watch how your footage looks inside the vertical 9:16 viewport before saving.</li>
+        <li><strong>Download Ready-to-Post Shorts:</strong> Click Download on any clip card or press Download Short to export the vertical clip straight to your Downloads folder.</li>
+      </ol>
+
+      <h2>Who Can Use This Tool?</h2>
+      <p>This tool is tailored for creators who record long tutorials, podcasts, gaming sessions, sermons, product reviews, or family vlogs and want consistent daily short-form uploads without hiring an editor. YouTube creators use it to turn one ten-minute deep dive into six to ten focused highlights that drive subscribers back to the main video. Small business owners and online stores use it to trim product demonstrations into quick vertical showcase clips. Teachers, coaches, and course authors rely on it to break multi-minute lessons into bite-sized study tips for students on mobile devices.</p>
+
+      <hr class="section-divider" />
+
+      <h2>More Free Creator Tools on TheClipMaker</h2>
+      <div class="grid-3">
+        <div class="content-card">
+          <h3>MP4 to MP3 Converter</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Extract clean MP3 audio tracks from your recorded videos for podcasts or voiceovers.</p>
+          <a href="/mp4-to-mp3.html" class="link-arrow">Open MP4 to MP3 Tool &rarr;</a>
+        </div>
+        <div class="content-card">
+          <h3>Thumbnail Maker</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Design bold 1280x720 YouTube thumbnails with custom text and high-contrast overlays.</p>
+          <a href="/thumbnail-maker.html" class="link-arrow">Open Thumbnail Maker &rarr;</a>
+        </div>
+        <div class="content-card">
+          <h3>Caption Generator</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Create scroll-stopping hooks, video descriptions, and hashtag packs in seconds.</p>
+          <a href="/caption-generator.html" class="link-arrow">Open Caption Generator &rarr;</a>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>1. Is TheClipMaker Video to Shorts Cutter completely free?</h3>
+          <p>Yes. Every tool on TheClipMaker.com is 100% free to use with no account registration, no paid watermark removal, and no credit card required.</p>
+        </div>
+        <div class="faq-item">
+          <h3>2. Are my uploaded MP4 videos saved on your servers?</h3>
+          <p>No. Your videos are processed locally inside your web browser memory and are never uploaded to or stored on any external server.</p>
+        </div>
+        <div class="faq-item">
+          <h3>3. Which clip duration works best for YouTube Shorts?</h3>
+          <p>A 30-second or 45-second clip works well for most tutorials and commentary, while 15-second clips are great for fast hooks and quick visual tips.</p>
+        </div>
+        <div class="faq-item">
+          <h3>4. Can I use this Shorts cutter on my mobile phone?</h3>
+          <p>Yes. The interface is mobile-friendly and works smoothly on modern Android and iOS browsers as well as desktop computers.</p>
+        </div>
+        <div class="faq-item">
+          <h3>5. Does this tool download videos from YouTube URLs?</h3>
+          <p>No. TheClipMaker strictly processes your own local MP4 video files so creators can edit and repurpose content they own or have permission to use.</p>
+        </div>
+        <div class="faq-item">
+          <h3>6. How can I make thumbnails or captions for the clips I cut?</h3>
+          <p>After cutting your Shorts, visit our <a href="/thumbnail-maker.html" style="color:var(--red);font-weight:700;">Thumbnail Maker</a> and <a href="/caption-generator.html" style="color:var(--red);font-weight:700;">Caption Generator</a> pages to finish your upload package.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">TheClipMaker.com</p>
+          <p style="font-size:13px;color:#a1a1aa;max-width:34ch;">Fast, privacy-first browser tools helping YouTubers and short-form creators turn long videos into Shorts, audio, thumbnails, and captions.</p>
+        </div>
+        <div>
+          <p class="footer-title">Creator Tools</p>
+          <ul class="footer-links">
+            <li><a href="/index.html">Video to Shorts Cutter</a></li>
+            <li><a href="/mp4-to-mp3.html">MP4 to MP3 Converter</a></li>
+            <li><a href="/thumbnail-maker.html">Thumbnail Maker</a></li>
+            <li><a href="/caption-generator.html">Caption Generator</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Creator Guides</p>
+          <ul class="footer-links">
+            <li><a href="/blog.html">All Blog Articles</a></li>
+            <li><a href="/blog/how-to-make-youtube-shorts-easily.html">Make YouTube Shorts Easily</a></li>
+            <li><a href="/blog/what-is-the-best-length-for-shorts.html">Best Length for Shorts</a></li>
+            <li><a href="/blog/how-to-increase-views-on-shorts.html">Increase Views on Shorts</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Company &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/disclaimer.html">Disclaimer</a></li>
+            <li><a href="/sitemap.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 TheClipMaker.com. All rights reserved.</span>
+        <span>Support: contact@theclipmaker.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/shorts-cutter.js"></script>
+</body>
+</html>
