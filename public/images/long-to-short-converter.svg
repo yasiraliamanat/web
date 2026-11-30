@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Long to Short Video Converter Free Without Watermark workflow">
+  <rect width="760" height="220" rx="16" fill="#0f0f0f"/>
+  <rect x="28" y="42" width="184" height="136" rx="12" fill="#18181b" stroke="#3f3f46"/>
+  <rect x="44" y="62" width="152" height="72" rx="8" fill="#27272a"/>
+  <polygon points="112,86 112,110 132,98" fill="#ff0000"/>
+  <text x="120" y="158" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1. Upload Long MP4</text>
+
+  <path d="M228 110 L264 110" stroke="#ff0000" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="262,103 274,110 262,117" fill="#ff0000"/>
+
+  <rect x="286" y="42" width="188" height="136" rx="12" fill="#18181b" stroke="#3f3f46"/>
+  <rect x="306" y="64" width="66" height="28" rx="6" fill="#ff0000"/>
+  <text x="339" y="83" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">15s / 30s</text>
+  <rect x="388" y="64" width="66" height="28" rx="6" fill="#27272a" stroke="#52525b"/>
+  <text x="421" y="83" fill="#e4e4e7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle">45s / 60s</text>
+  <rect x="306" y="106" width="148" height="12" rx="6" fill="#27272a"/>
+  <rect x="326" y="106" width="82" height="12" rx="6" fill="#ff0000"/>
+  <text x="380" y="158" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">2. Pick Duration &amp; Trim</text>
+
+  <path d="M490 110 L526 110" stroke="#ff0000" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="524,103 536,110 524,117" fill="#ff0000"/>
+
+  <rect x="548" y="42" width="184" height="136" rx="12" fill="#18181b" stroke="#3f3f46"/>
+  <rect x="614" y="54" width="52" height="86" rx="8" fill="#09090b" stroke="#ff0000" stroke-width="2"/>
+  <polygon points="635,89 635,105 648,97" fill="#ffffff"/>
+  <text x="640" y="160" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">3. Save 9:16 No Watermark</text>
+</svg>
