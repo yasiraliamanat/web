@@ -1,9 +1,10 @@
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
 const app = express();
-const rootDir = import.meta.dirname;
+const rootDir = import.meta.dirname || path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(rootDir, 'dist');
 const publicDir = path.resolve(rootDir, 'public');
 
@@ -18,8 +19,14 @@ app.get('/ads.txt', (_req, res) => {
   res.status(200).type('text/plain; charset=utf-8').send(content);
 });
 
-const staticRoot = fs.existsSync(distDir) ? distDir : publicDir;
-app.use(express.static(staticRoot));
+app.get(['/health', '/healthz', '/_ah/health'], (_req, res) => {
+  res.status(200).send('ok');
+});
+
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+}
+app.use(express.static(publicDir));
 
 app.use((_req, res) => {
   const indexHtml = fs.existsSync(path.join(distDir, 'index.html'))

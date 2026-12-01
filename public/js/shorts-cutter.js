@@ -22,6 +22,10 @@
   var stopAt = null;
   var isExporting = false;
 
+  function tr(k) {
+    return window.TCM_I18N ? window.TCM_I18N.t(k) : k;
+  }
+
   function formatClock(sec) {
     sec = Math.max(0, Math.round(sec || 0));
     var m = Math.floor(sec / 60);
@@ -36,7 +40,7 @@
     previewVideo.src = videoUrl;
     emptyState.classList.add('hidden');
     workspace.classList.remove('hidden');
-    statusEl.textContent = 'Loaded: ' + file.name;
+    statusEl.textContent = tr('Loaded:') + ' ' + file.name;
   }
 
   if (fileInput) {
@@ -80,7 +84,7 @@
 
   previewVideo.addEventListener('loadedmetadata', function () {
     videoDuration = previewVideo.duration || 0;
-    durationLabel.textContent = 'Total: ' + formatClock(videoDuration);
+    durationLabel.textContent = tr('Total:') + ' ' + formatClock(videoDuration);
     startRange.max = Math.max(1, Math.floor(videoDuration - 1));
     endRange.max = Math.max(1, Math.floor(videoDuration));
     startRange.value = 0;
@@ -88,6 +92,13 @@
     syncLabels();
     renderClipsGrid();
   });
+
+  window.TCM_ON_LANG_CHANGE = function () {
+    if (videoDuration > 0) {
+      durationLabel.textContent = tr('Total:') + ' ' + formatClock(videoDuration);
+      renderClipsGrid();
+    }
+  };
 
   previewVideo.addEventListener('timeupdate', function () {
     if (stopAt !== null && previewVideo.currentTime >= stopAt) {
@@ -130,15 +141,16 @@
         var card = document.createElement('div');
         card.className = 'short-item';
         card.innerHTML =
-          '<div class="short-meta"><strong>Short ' +
+          '<div class="short-meta"><strong>' +
+          tr('Short') + ' ' +
           partIdx +
           '</strong><span class="tabular-nums">' +
           formatClock(s) +
           ' - ' +
           formatClock(e) +
           '</span></div><div class="short-actions">' +
-          '<button type="button" class="btn btn-dark" style="min-height:38px;padding:6px 10px;font-size:12px;">Play</button>' +
-          '<button type="button" class="btn btn-red" style="min-height:38px;padding:6px 10px;font-size:12px;">Download</button></div>';
+          '<button type="button" class="btn btn-dark" style="min-height:38px;padding:6px 10px;font-size:12px;">' + tr('Play') + '</button>' +
+          '<button type="button" class="btn btn-red" style="min-height:38px;padding:6px 10px;font-size:12px;">' + tr('Download') + '</button></div>';
         var btns = card.querySelectorAll('button');
         btns[0].addEventListener('click', function () {
           startRange.value = Math.floor(s);
@@ -161,7 +173,7 @@
   async function exportSegment(sTime, eTime, label) {
     if (!videoUrl || isExporting) return;
     isExporting = true;
-    statusEl.textContent = 'Cutting ' + label + '... Please wait while rendering in browser.';
+    statusEl.textContent = label + ' — ' + tr('Cutting clip... Please wait while rendering in browser.');
     try {
       var vid = document.createElement('video');
       vid.src = videoUrl;
@@ -253,9 +265,9 @@
       setTimeout(function () {
         URL.revokeObjectURL(dlUrl);
       }, 3000);
-      statusEl.textContent = label + ' exported and downloaded.';
+      statusEl.textContent = label + ' — ' + tr('Clip exported and downloaded.');
     } catch (err) {
-      statusEl.textContent = 'Could not export clip in this browser.';
+      statusEl.textContent = tr('Could not export clip in this browser.');
     } finally {
       isExporting = false;
     }

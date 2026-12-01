@@ -212,53 +212,82 @@
       var copyBtn = document.getElementById('cap-copy-btn');
       var copyMsg = document.getElementById('cap-copy-msg');
 
+      function tr(key, vars) {
+        return window.TCM_I18N ? window.TCM_I18N.t(key, vars) : key.replace(/\{([a-zA-Z0-9_]+)\}/g, function (m, k) {
+          return vars && Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m;
+        });
+      }
+
       function cleanTag(str) {
-        return str.replace(/[^a-zA-Z0-9\s]/g, '').trim().split(/\s+/).slice(0, 3).map(function (w) {
+        return str.replace(/[^\p{L}\p{N}\s]/gu, '').trim().split(/\s+/).filter(Boolean).slice(0, 3).map(function (w) {
           return '#' + w.toLowerCase();
         }).join(' ');
       }
 
       function generate() {
-        var raw = topicEl.value.trim() || 'YouTube Shorts editing';
+        var raw = topicEl.value.trim() || tr('YouTube Shorts editing');
         var topic = raw.charAt(0).toUpperCase() + raw.slice(1);
         var platform = platformEl.value;
+        var platformLabel = tr(platform === 'Blog Article Intro' ? 'Blog Article Outline' : platform);
         var tone = toneEl.value;
-        var tags = cleanTag(raw) + ' #shorts #creators';
+        var tags = (cleanTag(raw) || '#video') + ' #shorts #creators';
 
         var hook = tone === 'Punchy'
-          ? 'Stop scrolling: ' + topic + ' made simple in 30 seconds.'
+          ? tr('Stop scrolling: {topic} made simple in 30 seconds.', { topic: topic })
           : tone === 'Storytelling'
-            ? 'Most creators struggle with ' + raw + ' — here is what actually works.'
-            : 'Step-by-step guide to ' + raw + ' for beginners and creators.';
+            ? tr('Most creators struggle with {raw} — here is what actually works.', { raw: raw })
+            : tr('Step-by-step guide to {raw} for beginners and creators.', { raw: raw });
 
         if (platform === 'Blog Article Intro') {
           outputEl.value =
-            'TITLE: ' + topic + ' — Complete Practical Guide\n\n' +
-            'INTRODUCTION:\n' + hook + ' Whether you are starting your channel or publishing weekly tutorials, mastering ' + raw + ' saves time and improves viewer retention.\n\n' +
-            'KEY SECTIONS TO INCLUDE:\n' +
-            '1. Why ' + raw + ' matters right now\n' +
-            '2. Step-by-step setup anyone can follow\n' +
-            '3. Common mistakes to avoid when starting\n' +
-            '4. Frequently asked questions and quick checklist';
+            tr('TITLE: {topic} — Complete Practical Guide', { topic: topic }) + '\n\n' +
+            tr('INTRODUCTION:') + '\n' + hook + ' ' +
+            tr('Whether you are starting your channel or publishing weekly tutorials, mastering {raw} saves time and improves viewer retention.', { raw: raw }) + '\n\n' +
+            tr('KEY SECTIONS TO INCLUDE:') + '\n' +
+            '1. ' + tr('Why {raw} matters right now', { raw: raw }) + '\n' +
+            '2. ' + tr('Step-by-step setup anyone can follow') + '\n' +
+            '3. ' + tr('Common mistakes to avoid when starting') + '\n' +
+            '4. ' + tr('Frequently asked questions and quick checklist');
         } else {
           outputEl.value =
-            'TITLE IDEAS (' + platform + '):\n' +
-            '- ' + topic + ' in 30 Seconds\n' +
-            '- 3 Simple Tips for ' + topic + '\n\n' +
-            'CAPTION / DESCRIPTION:\n' +
-            hook + '\nSave this clip for your next recording session and subscribe for more practical creator guides.\n\n' +
-            'HASHTAGS:\n' + tags;
+            tr('TITLE IDEAS ({platform}):', { platform: platformLabel }) + '\n' +
+            '- ' + tr('{topic} in 30 Seconds', { topic: topic }) + '\n' +
+            '- ' + tr('3 Simple Tips for {topic}', { topic: topic }) + '\n\n' +
+            tr('CAPTION / DESCRIPTION:') + '\n' +
+            hook + '\n' +
+            tr('Save this clip for your next recording session and subscribe for more practical creator guides.') + '\n\n' +
+            tr('HASHTAGS:') + '\n' + tags;
         }
-        copyMsg.textContent = '';
+        if (copyMsg) {
+          copyMsg.__tcmDynamic = null;
+          copyMsg.textContent = '';
+        }
       }
 
-      genBtn.addEventListener('click', generate);
+      outputEl.addEventListener('input', function () {
+        outputEl.dataset.userEdited = '1';
+      });
+
+      genBtn.addEventListener('click', function () {
+        outputEl.dataset.userEdited = '';
+        generate();
+      });
       copyBtn.addEventListener('click', function () {
         outputEl.select();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(outputEl.value);
         }
-        copyMsg.textContent = 'Copied to clipboard.';
+        if (window.TCM_I18N && window.TCM_I18N.setDynamicText) {
+          window.TCM_I18N.setDynamicText(copyMsg, 'Copied to clipboard.');
+        } else {
+          copyMsg.textContent = 'Copied to clipboard.';
+        }
+      });
+
+      window.addEventListener('tcm:langchange', function () {
+        if (outputEl.dataset.userEdited !== '1') {
+          generate();
+        }
       });
 
       generate();

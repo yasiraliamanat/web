@@ -254,27 +254,31 @@
         ctx.fillRect(0, 0, w, h);
 
         var pad = isVertical ? 70 : 72;
+        var isRtl = document.documentElement.dir === 'rtl';
+        var anchorX = isRtl ? w - pad : pad;
         var badge = badgeEl.value.trim();
         if (badge) {
           ctx.font = '800 ' + (isVertical ? 38 : 30) + 'px "Plus Jakarta Sans", sans-serif';
           var bw = ctx.measureText(badge).width + 44;
           var bh = isVertical ? 66 : 54;
           var by = isVertical ? 140 : 78;
+          var bx = isRtl ? w - pad - bw : pad;
           ctx.fillStyle = accentEl.value;
           ctx.beginPath();
-          ctx.roundRect(pad, by, bw, bh, 12);
+          ctx.roundRect(bx, by, bw, bh, 12);
           ctx.fill();
           ctx.fillStyle = '#ffffff';
-          ctx.textAlign = 'left';
+          ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(badge, pad + 22, by + bh / 2);
+          ctx.fillText(badge, bx + bw / 2, by + bh / 2);
         }
 
-        var headline = headlineEl.value.trim() || 'YOUR TITLE HERE';
+        var fallbackTitle = window.TCM_I18N ? window.TCM_I18N.t('YOUR TITLE HERE') : 'YOUR TITLE HERE';
+        var headline = headlineEl.value.trim() || fallbackTitle;
         var fontSize = isVertical ? 96 : 86;
         ctx.font = '800 ' + fontSize + 'px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = textColorEl.value;
-        ctx.textAlign = 'left';
+        ctx.textAlign = isRtl ? 'right' : 'left';
         ctx.textBaseline = 'top';
 
         var maxW = w - pad * 2;
@@ -297,7 +301,7 @@
         lines.forEach(function (ln, idx) {
           ctx.shadowColor = 'rgba(0,0,0,0.8)';
           ctx.shadowBlur = 16;
-          ctx.fillText(ln, pad, startY + idx * lineH);
+          ctx.fillText(ln, anchorX, startY + idx * lineH);
           ctx.shadowBlur = 0;
         });
 
@@ -305,7 +309,8 @@
         if (sub) {
           ctx.font = '600 ' + (isVertical ? 40 : 32) + 'px "DM Sans", sans-serif';
           ctx.fillStyle = '#e4e4e7';
-          ctx.fillText(sub, pad, h - pad - 44);
+          ctx.textAlign = isRtl ? 'right' : 'left';
+          ctx.fillText(sub, anchorX, h - pad - 44);
         }
 
         ctx.fillStyle = accentEl.value;
@@ -353,6 +358,7 @@
       document.getElementById('thumb-dl-png').addEventListener('click', function () { saveCanvas('image/png', 'png'); });
       document.getElementById('thumb-dl-jpg').addEventListener('click', function () { saveCanvas('image/jpeg', 'jpg'); });
 
+      window.addEventListener('tcm:langchange', render);
       render();
     })();
   </script>

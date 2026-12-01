@@ -211,6 +211,17 @@
       var kbps = 192;
       var currentUrl = '';
 
+      function setMsg(el, key, vars) {
+        if (!el) return;
+        if (window.TCM_I18N && window.TCM_I18N.setDynamicText) {
+          window.TCM_I18N.setDynamicText(el, key, vars);
+        } else {
+          el.textContent = key.replace(/\{([a-zA-Z0-9_]+)\}/g, function (m, k) {
+            return vars && Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m;
+          });
+        }
+      }
+
       document.querySelectorAll('[data-kbps]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           kbps = Number(btn.getAttribute('data-kbps'));
@@ -224,16 +235,17 @@
         var f = e.target.files[0];
         if (!f) return;
         selectedFile = f;
+        fileLabel.__tcmDynamic = null;
         fileLabel.textContent = f.name + ' (' + (f.size / (1024 * 1024)).toFixed(2) + ' MB)';
         convertBtn.disabled = false;
-        statusEl.textContent = 'Ready to extract MP3 at ' + kbps + ' kbps.';
+        setMsg(statusEl, 'Ready to extract MP3 at {kbps} kbps.', { kbps: kbps });
       });
 
       convertBtn.addEventListener('click', async function () {
         if (!selectedFile) return;
         convertBtn.disabled = true;
-        convertBtn.textContent = 'Converting...';
-        statusEl.textContent = 'Decoding audio track inside your browser...';
+        setMsg(convertBtn, 'Converting...');
+        setMsg(statusEl, 'Decoding audio track inside your browser...');
         try {
           var buf = await selectedFile.arrayBuffer();
           var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -301,13 +313,16 @@
           downloadLink.href = currentUrl;
           downloadLink.download = selectedFile.name.replace(/\.[^.]+$/, '') + '-' + kbps + 'kbps' + ext;
           downloadLink.classList.remove('hidden');
-          outputInfo.textContent = 'Ready: ' + (blob.size / (1024 * 1024)).toFixed(2) + ' MB (' + Math.round(decoded.duration) + 's)';
-          statusEl.textContent = 'Audio extracted successfully.';
+          setMsg(outputInfo, 'Ready: {size} MB ({secs}s)', {
+            size: (blob.size / (1024 * 1024)).toFixed(2),
+            secs: Math.round(decoded.duration)
+          });
+          setMsg(statusEl, 'Audio extracted successfully.');
         } catch (err) {
-          statusEl.textContent = 'Could not extract audio from this video file.';
+          setMsg(statusEl, 'Could not extract audio from this video file.');
         } finally {
           convertBtn.disabled = false;
-          convertBtn.textContent = 'Convert to MP3';
+          setMsg(convertBtn, 'Convert to MP3');
         }
       });
     })();
