@@ -673,6 +673,25 @@ li {
   font-variant-numeric: tabular-nums;
 }
 
+/* Ad Slots */
+.ad-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  direction: ltr;
+  overflow: hidden;
+}
+
+.ad-slot-top {
+  margin: 0 auto 36px;
+  min-height: 250px;
+}
+
+.ad-slot-bottom {
+  margin: 38px auto 0;
+}
+
 /* Footer */
 .site-footer {
   background: var(--dark);

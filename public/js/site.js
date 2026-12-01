@@ -48,10 +48,10 @@
   function isSkippedNode(el) {
     if (!el || el.nodeType !== 1) return true;
     var tag = el.tagName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG' || tag === 'VIDEO' || tag === 'AUDIO' || tag === 'CANVAS' || tag === 'TEXTAREA' || tag === 'CODE') {
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG' || tag === 'VIDEO' || tag === 'AUDIO' || tag === 'CANVAS' || tag === 'TEXTAREA' || tag === 'CODE' || tag === 'IFRAME') {
       return true;
     }
-    if (el.id === 'lang-switcher' || el.closest && (el.closest('#lang-switcher') || el.closest('.brand'))) {
+    if (el.id === 'lang-switcher' || el.id === 'container-203ed04cd2af762bf5864eded67e61d8' || (el.closest && (el.closest('#lang-switcher') || el.closest('.brand') || el.closest('.ad-slot') || el.closest('#container-203ed04cd2af762bf5864eded67e61d8')))) {
       return true;
     }
     return false;
